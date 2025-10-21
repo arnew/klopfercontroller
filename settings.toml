@@ -1,20 +1,11 @@
-# settings.toml
-
 # WiFi
 CIRCUITPY_WIFI_SSID = "ZZ9 Plural Z Alpha"
 CIRCUITPY_WIFI_PASSWORD = "Arthur Dent"
 
-# Networking
+# Device Hostname
 HOSTNAME = "klopferlight"
+
+# Ports and Display Parameters
 TCP_PORT = 1337
 UDP_PORT = 1337
-
-# Display setup
 FPS = 30
-BRIGHTNESS = 0.8
-
-# Feature toggles
-ENABLE_CRAP = true
-ENABLE_ARTNET = false
-ENABLE_MARQUEE = true
-ENABLE_IDLE = true
