@@ -11,39 +11,28 @@ from display_controller import DisplayController
 from network_manager import NetworkManager
 
 
-# === Load Config ===
-SSID = os.getenv("CIRCUITPY_WIFI_SSID")
-PASSWORD = os.getenv("CIRCUITPY_WIFI_PASSWORD")
-HOSTNAME = os.getenv("HOSTNAME") or "klopferlight"
-TCP_PORT = int(os.getenv("TCP_PORT") or 1337)
-UDP_PORT = int(os.getenv("UDP_PORT") or 1337)
-FPS = int(os.getenv("FPS") or 30)
-
-
-# === Wi-Fi ===
 def connect_wifi():
-    if not SSID or not PASSWORD:
-        raise RuntimeError("Missing WiFi credentials in settings.toml")
-    wifi.radio.hostname = HOSTNAME
-    print(f"Connecting to WiFi SSID '{SSID}'…")
-    wifi.radio.connect(SSID, PASSWORD)
-    print(f"Connected, IP: {wifi.radio.ipv4_address}")
-    pool = socketpool.SocketPool(wifi.radio)
-    return pool
+    ssid = os.getenv("CIRCUITPY_WIFI_SSID")
+    password = os.getenv("CIRCUITPY_WIFI_PASSWORD")
+    if not ssid or not password:
+        raise RuntimeError("Missing WiFi credentials")
+    wifi.radio.hostname = "klopferlight"
+    print("Connecting to WiFi…")
+    wifi.radio.connect(ssid, password)
+    print("Connected, IP:", wifi.radio.ipv4_address)
+    return socketpool.SocketPool(wifi.radio)
 
 
-# === Main ===
 async def main():
     pool = connect_wifi()
-
     pixel_pin = board.GP4
     pixels = Matrix([[Klopferlight_TR]], [[(0, 0)]], pixel_pin)
-    display = DisplayController(pixels, target_fps=FPS)
-    network = NetworkManager(pool, display, TCP_PORT, UDP_PORT)
+    display = DisplayController(pixels, target_fps=30)
+    network = NetworkManager(pool, display, tcp_port=1337, udp_port=1337)
 
     await asyncio.gather(
         display.run(),
-        network.run()
+        network.run(),
     )
 
 
