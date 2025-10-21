@@ -5,25 +5,26 @@ CIRCUITPY_WIFI_PASSWORD = "Arthur Dent"
 # Device Hostname
 HOSTNAME = "klopferlight"
 
-# Ports and Display Parameters
-TCP_PORT = 1337
-UDP_PORT = 1337
-FPS = 30
+TCP_PORT = "1337"
+UDP_PORT = "1337"
+FPS = "30"
 
-# Feature toggles
 ENABLE_CRAP = "true"
 ENABLE_ARTNET = "true"
 ENABLE_MARQUEE = "true"
 ENABLE_IDLE = "true"
 
-# CRAP timing
 CRAP_TIMEOUT = "3.0"
 CRAP_ROTATE_SECONDS = "30.0"
 
-# Fonts - put font files in /fonts/ on the CIRCUITPY filesystem
-# small (5 px) font
-FONT_5 = "/fonts/tom-thumb.bdf"
-# medium (10 px) font
+ARTNET_CHANNEL_OFFSET = "0"
+
+# Fonts
+FONT_5  = "/fonts/tom-thumb.bdf"
+FONT_8  = "/fonts/unscii-8.bdf"
 FONT_10 = "/fonts/ctrld-fixed-10r.bdf"
-# large (16 px) font
-#FONT_16 = "/fonts/terminus-16.bdf"
+FONT_16 = "/fonts/terminus-16.bdf"
+
+DEBUG_FONT = "true"
+DEBUG_NETWORK = "true"
+DEBUG_FRAMERATE = "true"
