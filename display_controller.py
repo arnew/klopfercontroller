@@ -209,11 +209,13 @@ class MarqueeSource(FrameSource):
                     self.fonts[10] = bitmap_font.load_font(font_path_10)
                 if font_path_16:
                     self.fonts[16] = bitmap_font.load_font(font_path_16)
-            except Exception:
+            except Exception as e:
+                print("Error loading fonts: ", e)
                 # ignore font load errors; fallback below
-                self.fonts = {}
+                #self.fonts = {}
         # fallback tiny internal font
         self.fallback = FALLBACK_FONT_5
+        print(self.fonts)
 
     def queue_text(self, text, font_height=5, color=(255,255,255), speed=30):
         self.queue.append({'text': text, 'height': font_height, 'color': color, 'speed': speed})
@@ -304,7 +306,7 @@ class MarqueeSource(FrameSource):
         now = time.monotonic()
         dt = now - self._last_ts
         self._last_ts = now
-        speed = self.current.get('speed', 30)  # px/sec
+        speed = self.current.get('speed', 5)  # px/sec
         if self.scroll_x is None:
             # initialize off-screen start
             self.scroll_x = matrix._matrix_width
@@ -347,6 +349,7 @@ class DisplayController:
         self.matrix = matrix
         self.target_fps = target_fps
         self.frame_time = 1.0 / target_fps
+        print(font_paths)
 
         # prepare sources
         self.idle = IdleSource() if ENABLE_IDLE else None
@@ -367,7 +370,7 @@ class DisplayController:
         # quick name->source map
         self.by_name = {s.name: s for s in self.sources}
 
-    def add_marquee_text(self, text, font_h=5, color=(255,255,255), speed=30):
+    def add_marquee_text(self, text, font_h=5, color=(255,255,255), speed=5):
         if self.marquee:
             self.marquee.queue_text(text, font_height=font_h, color=color, speed=speed)
 

@@ -27,7 +27,12 @@ async def main():
     pool = connect_wifi()
     pixel_pin = board.GP4
     pixels = Matrix([[Klopferlight_TR]], [[(0, 0)]], pixel_pin)
-    display = DisplayController(pixels, target_fps=30)
+    display = DisplayController(pixels, 
+                                target_fps=30, 
+                                font_paths= {
+                                    5: os.getenv("FONT_5"),
+                                    10: os.getenv("FONT_10"),
+                                    16: os.getenv("FONT_16")})
     network = NetworkManager(pool, display, tcp_port=1337, udp_port=1337)
 
     await asyncio.gather(

@@ -1,7 +1,7 @@
 # network_manager.py
 import select
 import os
-import socket
+#import socket
 import asyncio
 
 ARTNET_PORT = 6454
@@ -120,7 +120,7 @@ class NetworkManager:
                     try:
                         size = s.recv_into(self.tcp_buffer)
                         if size:
-                            msg = self.tcp_buffer[:size].decode("utf-8", errors="replace").strip()
+                            msg = self.tcp_buffer[:size].decode("utf-8", "replace").strip()
                             print("TCP text:", msg)
                             # queue into marquee (use default font height 5)
                             self.display.add_marquee_text(msg)
