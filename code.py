@@ -6,6 +6,7 @@ import socketpool
 import ipaddress
 import microcontroller
 import time
+import select
 
 from klopferlight import Matrix, Klopferlight_TR
 
@@ -86,7 +87,7 @@ async def network_task(pool, display):
     print(f"Listening on TCP/UDP {TCP_PORT}")
 
     while True:
-        readable, _, _ = await asyncio.wait_for(asyncio.run_in_executor(None, lambda: select.select(read_list, [], [], 0.05)), timeout=0.1)
+        readable, _, _ = select.select(read_list, [], [], 0)
         for s in readable:
             if s is tcp_server:
                 try:
