@@ -7,7 +7,7 @@ import microcontroller
 def connect_wifi():
     ssid = os.getenv("CIRCUITPY_WIFI_SSID")
     pw = os.getenv("CIRCUITPY_WIFI_PASSWORD")
-    wifi.radio.hostname = "klopferlight"
+    wifi.radio.hostname = os.getenv("HOSTNAME") or "klopferlight"
     print("Connecting to WiFi...")
     wifi.radio.connect(ssid, pw)
     print("Connected, IP:", wifi.radio.ipv4_address)
@@ -24,14 +24,8 @@ async def main():
     display = DisplayController(
         pixels,
         target_fps=int(os.getenv("FPS") or "30"),
-        font_paths={
-            5: os.getenv("FONT_5"),
-            8: os.getenv("FONT_8"),
-            10: os.getenv("FONT_10"),
-            16: os.getenv("FONT_16"),
-        }
     )
-    network = NetworkManager(pool, display, tcp_port=1337, udp_port=1337)
+    network = NetworkManager(pool, display)
     await asyncio.gather(network.run(), _update_loop(display))
 
 async def _update_loop(display):
@@ -45,5 +39,6 @@ try:
     asyncio.run(main())
 except Exception as e:
     print("Fatal error:", e)
+    print(e.__traceback__)
     time.sleep(10)
     microcontroller.reset()

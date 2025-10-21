@@ -9,8 +9,6 @@ try:
 except ImportError:
     pass
 
-
-
 class Crate():
     def __init__(self, args):
         #print(args)
@@ -41,13 +39,6 @@ class Crate():
             return NotImplemented
 
         return self._width == other._width and self._height == other._height
-
-
-#class Orientation(Enum):
-#    RL = 0 # right to left
-#    LR = 1 # left to right
-#    TD = 2 # top to bottom
-#    BU = 3 # bototm to top
 
 class Matrix():
 
@@ -95,16 +86,18 @@ class Matrix():
         self, index: Union[int, slice], val: Union[ColorUnion, Sequence[ColorUnion]]
     ):
         lookup = self._mapping[index]
-#        lookup = index
-#        print(f"{index} is {lookup} for walue {val}")
-        self._pixels[lookup] = val
+        if type(lookup) is list:
+            for i,v in zip(lookup,val):
+                self._pixels[i] = v
+        else: 
+            self._pixels[lookup] = val
 
     def fill(self, color: ColorUnion):
         self._pixels.fill(color)
 
     def show(self):
         return self._pixels.show()
-    
+
 Klopferlight_BL = Crate([
     [16,17,18,19],
     [15,14,13,12],

@@ -1,10 +1,8 @@
 # display/controller.py
 import time, os
 from display.sources.idle import IdleSource
-from display.sources.marquee import MarqueeSource
 from display.sources.crap import CRAPSource
 from display.sources.artnet import ArtNetSource
-from display.sources.testpattern import TestPatternSource
 
 class DisplayController:
     def __init__(self, matrix, target_fps=30, font_paths=None):
@@ -18,12 +16,10 @@ class DisplayController:
 
         # Prepare sources
         self.idle = IdleSource()
-        self.marquee = MarqueeSource(font_paths=self.font_paths, matrix=matrix)
         self.crap = CRAPSource(width=self.width, height=self.height)
         self.artnet = ArtNetSource(width=self.width, height=self.height)
-        self.testpattern = TestPatternSource()
 
-        self.sources = [self.crap, self.artnet, self.marquee, self.idle]
+        self.sources = [self.crap, self.artnet, self.idle]
         self.by_name = {s.name: s for s in self.sources}
 
     def add_marquee_text(self, text, color=(255,255,255)):
@@ -47,8 +43,6 @@ class DisplayController:
             src = self.crap
         elif self.artnet.active:
             src = self.artnet
-        elif self.marquee.has_text():
-            src = self.marquee
         else:
             src = self.idle
 
