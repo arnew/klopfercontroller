@@ -127,7 +127,7 @@ class DisplayController:
         self.sources = [
             IdleSource(),
             MarqueeSource(),
-            CRAPSource(width=40, height=16),
+            CRAPSource(width=matrix._matrix_width, height=matrix._matrix_height)
         ]
         self.active_source = self.sources[0]
 
