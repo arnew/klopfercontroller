@@ -4,6 +4,7 @@ from display.sources.idle import IdleSource
 from display.sources.crap import CRAPSource
 from display.sources.artnet import ArtNetSource
 from display.sources.serial_hex import SerialHexSource
+from display.sources.test import TestSource
 
 class DisplayController:
     def __init__(self, matrix, target_fps=30, font_paths=None):
@@ -20,6 +21,7 @@ class DisplayController:
         self.crap = CRAPSource(width=self.width, height=self.height)
         self.artnet = ArtNetSource(width=self.width, height=self.height)
         self.serial = SerialHexSource(width=self.width, height=self.height)
+        self.test = TestSource(width=self.width, height=self.height)
 
         self.sources = [self.crap, self.artnet, self.idle, self.serial]
         self.by_name = {s.name: s for s in self.sources}
@@ -41,8 +43,9 @@ class DisplayController:
 
         # Choose which source to render
         src = None
-        
-        if self.serial.active:
+        if self.test.active:
+            src = self.test
+        elif self.serial.active:
             src = self.serial
         elif self.crap.active:
             src = self.crap
@@ -52,3 +55,4 @@ class DisplayController:
             src = self.idle
 
         src.next_frame(self.matrix)
+

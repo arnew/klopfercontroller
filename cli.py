@@ -1,4 +1,5 @@
 # cli.py
+import usb_cdc
 
 class CLI:
     def __init__(self, display, matrix):
@@ -7,10 +8,10 @@ class CLI:
 
     def handle_command(self, cmd):
         if cmd == "help":
-            print("Commands: help, status, dump_led_mapping")
-        elif cmd == "status":
-            print("Active source:", self.display.active_source_name())
-        elif cmd == "dump_led_mapping":
-            print("Mapping:", self.matrix._mapping)
+            usb_cdc.data.write("Commands: help, dump, test\n:RRGGBB... for frame data\n")
+        elif cmd == "dump":
+            usb_cdc.data.write("Mapping: {}\n".format(self.matrix._mapping))
+        elif cmd == "test":
+            self.display.test.trigger()
         else:
-            print("Unknown:", cmd)
+            usb_cdc.data.write("Unknown: {}\n".format(cmd))

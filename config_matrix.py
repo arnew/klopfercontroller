@@ -1,6 +1,6 @@
 # config_matrix.py
 import os, json
-import klopferlight
+import lib.klopferlight as klopferlight
 
 def load_matrix_from_settings(pixel_pin):
     print(os.getenv("CRATES"))

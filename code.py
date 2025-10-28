@@ -1,5 +1,5 @@
 import os, time, asyncio, wifi, ipaddress, socketpool, board
-from klopferlight import Matrix, Klopferlight_TL, Klopferlight_TR, Klopferlight_BL, Klopferlight_BR
+from lib.klopferlight import Matrix, Klopferlight_TL, Klopferlight_TR, Klopferlight_BL, Klopferlight_BR
 from display.controller import DisplayController
 from network.manager import NetworkManager
 import microcontroller
