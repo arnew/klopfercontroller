@@ -3,6 +3,10 @@ from klopferlight import Matrix, Klopferlight_TL, Klopferlight_TR, Klopferlight_
 from display.controller import DisplayController
 from network.manager import NetworkManager
 import microcontroller
+from config_matrix import load_matrix_from_settings
+from display.sources.serial_hex import SerialHexSource
+from serial_router import SerialRouter
+from cli import CLI
 
 def connect_wifi():
     ssid = os.getenv("CIRCUITPY_WIFI_SSID")
@@ -16,26 +20,20 @@ def connect_wifi():
 
 async def main():
     pool = connect_wifi()
-    pixel_pin = board.GP4
-    #pixels = Matrix([[Klopferlight_TL, Klopferlight_TL],
-    #                 [Klopferlight_BR, Klopferlight_BR]],
-    #                [[(0,0),(1,0)],[(0,1),(1,1)]],
-    #                pixel_pin)
-    pixels = Matrix([[Klopferlight_TR]], [[(0, 0)]], pixel_pin)
+    matrix = load_matrix_from_settings(board.GP4)
 
-    display = DisplayController(
-        pixels,
-        target_fps=int(os.getenv("FPS") or "30"),
-    )
-    network = NetworkManager(pool, display)
-    await asyncio.gather(network.run(), _update_loop(display))
+    display = DisplayController(matrix)
 
-async def _update_loop(display):
+    cli = CLI(display, matrix)
+    router = SerialRouter(display.serial, cli)
+
     while True:
         display.update()
+        router.poll()
         await asyncio.sleep(0)
 
 asyncio.run(main())
+
 
 try:
     asyncio.run(main())

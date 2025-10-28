@@ -5,6 +5,14 @@ CIRCUITPY_WIFI_PASSWORD = "Arthur Dent"
 # Device Hostname
 HOSTNAME = "klopferlight"
 
+# Which crates and orientation to use:
+# Each row is a list of crate names.
+CRATES = "[    [\"Klopferlight_TL\", \"Klopferlight_TL\"],    [\"Klopferlight_BR\", \"Klopferlight_BR\"] ]"
+
+# Physical position mapping (same shape as CRATES)
+CRATE_POS = "[    [[0,0],[1,0]],    [[0,1],[1,1]]]"
+
+
 UDP_PORT = "1337"
 FPS = "30"
 
