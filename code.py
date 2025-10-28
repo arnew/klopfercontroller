@@ -17,10 +17,12 @@ def connect_wifi():
 async def main():
     pool = connect_wifi()
     pixel_pin = board.GP4
-    pixels = Matrix([[Klopferlight_TL, Klopferlight_TL],
-                     [Klopferlight_BR, Klopferlight_BR]],
-                    [[(0,0),(1,0)],[(0,1),(1,1)]],
-                    pixel_pin)
+    #pixels = Matrix([[Klopferlight_TL, Klopferlight_TL],
+    #                 [Klopferlight_BR, Klopferlight_BR]],
+    #                [[(0,0),(1,0)],[(0,1),(1,1)]],
+    #                pixel_pin)
+    pixels = Matrix([[Klopferlight_TR]], [[(0, 0)]], pixel_pin)
+
     display = DisplayController(
         pixels,
         target_fps=int(os.getenv("FPS") or "30"),
