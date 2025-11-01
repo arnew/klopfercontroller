@@ -7,11 +7,11 @@ HOSTNAME = "klopferlight"
 
 # Which crates and orientation to use:
 # example 2x2
-#CRATES = "[    [\"Klopferlight_TL\", \"Klopferlight_TL\"],    [\"Klopferlight_BR\", \"Klopferlight_BR\"] ]"
-#CRATE_POS = "[    [[0,0],[1,0]],    [[0,1],[1,1]]]"
+CRATES = "[    [\"Klopferlight_TL\", \"Klopferlight_TL\"],    [\"Klopferlight_BR\", \"Klopferlight_BR\"] ]"
+CRATE_POS = "[    [[0,0],[1,0]],    [[0,1],[1,1]]]"
 # example 1x1
-CRATES = "[[\"Klopferlight_TR\"] ]"
-CRATE_POS = "[[[0,0]]]"
+#CRATES = "[[\"Klopferlight_TR\"] ]"
+#CRATE_POS = "[[[0,0]]]"
 
 
 

@@ -18,7 +18,7 @@ class SerialRouter:
         d = usb_cdc.data
         while d.in_waiting:
             byte = d.read(1)
-            print("read byte", byte)
+            #print("read byte", byte)
             if not byte:
                 break
             ch = byte.decode("ascii", "ignore")
